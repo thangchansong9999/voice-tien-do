@@ -23,7 +23,7 @@ async function load(){try{
   const p=x.total?Math.round(100*x.done/x.total):0;
   h+=`<div class="card"><b>${b}</b> <span class="st ${cls(x.state)}">${x.state}</span>
   <div class="bar"><i style="width:${p}%"></i></div>${x.done}/${x.total} tab`+(x.eta?` · dự kiến xong ${x.eta} (còn ~${x.left_min} phút)`:"")+
-  `<div class="g" style="margin-top:10px">`+x.rows.map(r=>`<div class="t ${r.st=="xong"?"x":r.st=="đang đọc"?"r":""}"><b>${E[r.st]||""} ${r.tab}</b>${r.note||r.st}${r.doubt?` · ⚠${r.doubt}`:""}</div>`).join("")+`</div></div>`}
+  `<div class="g" style="margin-top:10px">`+x.rows.map(r=>`<div class="t ${r.st=="xong"?(r.heard?"x":"x"):""} ${r.st=="xong"?"x":r.st=="đang đọc"?"r":""}"><b>${E[r.st]||""} ${r.tab}</b>${r.note||r.st}${r.heard?" · ✓ đã nghe":(r.doubt?` · ⚠${r.doubt}`:"")}</div>`).join("")+`</div></div>`}
  document.getElementById("w").innerHTML=h}catch(e){document.getElementById("up").textContent="chưa có dữ liệu"}}
 load();setInterval(load,30000);
 </script></body></html>
